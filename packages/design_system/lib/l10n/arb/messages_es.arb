@@ -1,0 +1,51 @@
+{
+    "@@locale": "es",
+
+    "cancel": "Cancelar",
+    "@cancel": {
+        "type": "text",
+        "description": "Label for canceling an operation or closing a dialog."
+    },
+
+    "country": "País",
+    "@country": {
+        "type": "text",
+        "description": "Label for selecting or displaying a country name."
+    },
+    
+    "looksLikeThereWasAnIssue": "Parece que hubo un pequeño inconveniente. Vuelve a intentarlo, por favor.",
+    "@looksLikeThereWasAnIssue": {
+        "type": "text",
+        "description": "Explains to the user that there was an issue."
+    },
+
+    "password": "Contraseña",
+    "@password": {
+        "type": "text",
+        "description": "Label for password input field"
+    },
+
+    "search": "Buscar",
+    "@search": {
+        "type": "text",
+        "description": "A CTA indicating a search operation."
+    },
+
+    "selectACountry": "Selecciona un Pais",
+    "@selectACountry": {
+        "type": "text",
+        "description": "Label for selecting a country"
+    },
+    
+    "retry": "Reintentar",
+    "@retry": {
+        "type": "text",
+        "description": "A CTA indicating an operation retrial."
+    },
+    
+    "somethingWentWrong": "¡Ups! Algo no salió bien",
+    "@somethingWentWrong": {
+        "type": "text",
+        "description": "Explains that something went wrong with an operation."
+    }
+}

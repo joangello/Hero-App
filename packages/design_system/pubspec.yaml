@@ -1,0 +1,37 @@
+name: design_system
+description: "A new Flutter package project."
+version: 0.0.1
+homepage:
+
+environment:
+  sdk: ^3.8.1
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  utility:
+    path: ../core/utility
+
+  cached_network_image: ^3.4.1
+  equatable: ^2.0.5
+  flutter_svg: ^2.0.9
+  intl: ^0.20.2
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/flags/
+    - assets/icons/
+    - assets/images/
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.12
+  flutter_gen_runner: ^5.3.1
+  flutter_lints: ^2.0.0
+  very_good_analysis: ^5.1.0
