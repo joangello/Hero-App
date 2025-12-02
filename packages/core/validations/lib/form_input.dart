@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 

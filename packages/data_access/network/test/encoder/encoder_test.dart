@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:network/network.dart';
 import 'package:test/test.dart';
 

@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 /// {@template auth_tokens}
 /// A model representing the authentication tokens associated with a
 /// user session.

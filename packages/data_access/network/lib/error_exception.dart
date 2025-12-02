@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 /// Enum representing the reasons for serialization failure.
 enum SerializationFailureReason {
   /// A custom response serializer failed due to the associated `Error`.

@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import '../components/components.dart';
 import '../generated/assets.gen.dart';
 

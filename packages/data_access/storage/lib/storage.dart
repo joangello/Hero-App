@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 /// {@template storage_exception}
 /// Exception thrown if a storage operation fails.
 /// {@endtemplate}

@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import '../disposable/disposable.dart';
 import '../error/di_exception.dart';
 

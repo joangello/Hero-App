@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 /// An extension on nullable types allowing for safe unwrapping with
 /// error handling.
 extension Optional<T> on T? {

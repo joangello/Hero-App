@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 /// {@template void}
 /// VoidSuccess is a custom class in Dart used to represent a successful
 /// result without a specific value. It's commonly employed in scenarios

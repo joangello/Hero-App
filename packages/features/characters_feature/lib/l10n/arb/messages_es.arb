@@ -1,0 +1,15 @@
+{
+  "@@locale": "es",
+
+  "search": "Buscar",
+  "@search": {
+    "type": "text",
+    "description": "Search copy."
+  },
+
+  "selectAnAllergy": "Selecciona una alergia",
+  "@selectAnAllergy": {
+    "type": "text",
+    "description": "Displays a copy for selecting an allergy."
+  }
+}

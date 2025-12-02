@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/material.dart';
 
 import '../../extensions/extensions.dart';
@@ -56,9 +53,7 @@ class DSCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(context.theme.radiusTheme.md),
         boxShadow: _getBoxShadows(context),
         color: context.theme.colorScheme.surface,
-        border: Border.all(
-          color: context.theme.dsColorScheme.neutral.shade90,
-        ),
+        border: Border.all(color: context.theme.dsColorScheme.neutral.shade90),
       ),
       child: child,
     );
@@ -71,9 +66,7 @@ class DSCard extends StatelessWidget {
   List<BoxShadow> _getBoxShadows(BuildContext context) {
     if (elevation <= 0) return [];
 
-    final color = context.theme.colorScheme.onSurface.withValues(
-      alpha: 0.04,
-    );
+    final color = context.theme.colorScheme.onSurface.withValues(alpha: 0.04);
 
     return [
       BoxShadow(

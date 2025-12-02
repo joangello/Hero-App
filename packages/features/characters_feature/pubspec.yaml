@@ -1,0 +1,53 @@
+name: characters_feature
+description: "A new Flutter package project."
+version: 0.0.1
+
+environment:
+  sdk: ^3.8.1
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  character_api:
+    path: ../../apis/character_api
+  design_system:
+    path: ../../design_system
+  di:
+    path: ../../core/di
+  navigator:
+    path: ../../core/navigator
+  utility:
+    path: ../../core/utility
+  validations:
+    path: ../../core/validations
+
+  equatable: ^2.0.5
+  flutter_bloc: ^9.1.1
+  flutter_svg: ^2.0.7
+  go_router: ^14.4.1
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^10.0.0
+  build_runner: ^2.0.5
+  flutter_gen_runner: ^5.3.1
+  mockito: ^5.4.4
+  very_good_analysis: ^5.1.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/icons/
+    - assets/images/
+
+flutter_gen:
+  output: lib/src/generated/
+  line_length: 80
+  integrations:
+    flutter_svg: true

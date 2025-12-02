@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/material.dart';
 
 import '../../extensions/extensions.dart';
@@ -116,14 +113,14 @@ class DSTabButton<T> extends ButtonStyleButton {
     super.child,
     super.key,
   }) : super(
-          clipBehavior: Clip.none,
-          autofocus: false,
-          focusNode: null,
-          onFocusChange: null,
-          onHover: null,
-          onLongPress: null,
-          style: null,
-        );
+         clipBehavior: Clip.none,
+         autofocus: false,
+         focusNode: null,
+         onFocusChange: null,
+         onHover: null,
+         onLongPress: null,
+         style: null,
+       );
 
   //#endregion
 
@@ -158,11 +155,11 @@ class _ButtonStyle extends ButtonStyle {
   //#region Initializer
 
   const _ButtonStyle(this.context)
-      : super(
-          animationDuration: kThemeChangeDuration,
-          enableFeedback: true,
-          alignment: Alignment.center,
-        );
+    : super(
+        animationDuration: kThemeChangeDuration,
+        enableFeedback: true,
+        alignment: Alignment.center,
+      );
 
   //#endregion
 

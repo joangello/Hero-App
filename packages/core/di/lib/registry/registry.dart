@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import '../container/dependency_container.dart';
 import '../dependency_key/dependency_key.dart';
 import '../error/di_exception.dart';

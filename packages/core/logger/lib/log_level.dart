@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 /// {@template log_level}
 /// Represents different log levels used in logging messages.
 ///

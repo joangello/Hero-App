@@ -1,13 +1,9 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'dart:async';
 import 'dart:developer';
 
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter/foundation.dart';
 import 'package:http_parser/http_parser.dart';
-
 import 'package:synchronized/synchronized.dart';
 
 import 'encoder.dart';

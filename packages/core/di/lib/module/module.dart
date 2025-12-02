@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import '../container/dependency_container.dart';
 
 /// A module that registers dependencies required by an experience.

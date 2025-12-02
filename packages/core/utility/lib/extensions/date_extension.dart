@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:intl/intl.dart';
 
 /// Represents individual components of a [DateTime] object that can be
