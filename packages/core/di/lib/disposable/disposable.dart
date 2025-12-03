@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 /// {@template disposable}
 /// Interface for objects that need cleanup when disposed.
 ///

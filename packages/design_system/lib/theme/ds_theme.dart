@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/material.dart';
 
 import '../colors/ds_colors.dart';
@@ -65,6 +62,70 @@ class DSTheme {
         space: 1,
       ),
       extensions: [colorScheme, radiusTheme, sizeTheme],
+    );
+  }
+
+  /// Default [ThemeData] for App UI in dark mode.
+  ///
+  /// This theme starts from the light theme configuration and adjusts
+  /// the most relevant colors to provide a dark appearance while
+  /// keeping the same design language (primary, secondary, etc.).
+  ThemeData get darkThemeData {
+    final base = themeData;
+    final darkBackground = colorScheme.neutral.shade5;
+    final darkSurface = colorScheme.neutral.shade10;
+    final darkOnSurface = colorScheme.neutral.shade90;
+
+    return base.copyWith(
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: darkBackground,
+      colorScheme: base.colorScheme.copyWith(
+        brightness: Brightness.dark,
+        surface: darkSurface,
+        onSurface: darkOnSurface,
+      ),
+      appBarTheme: base.appBarTheme.copyWith(
+        backgroundColor: darkSurface,
+        elevation: 0.5,
+        iconTheme: base.iconTheme.copyWith(color: darkOnSurface),
+        titleTextStyle: base.textTheme.titleMedium?.copyWith(
+          color: darkOnSurface,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      cardTheme: base.cardTheme.copyWith(
+        color: darkSurface,
+        shadowColor: Colors.black.withValues(alpha: 0.6),
+      ),
+      iconTheme: base.iconTheme.copyWith(color: colorScheme.neutral.shade80),
+      textTheme: base.textTheme.apply(
+        bodyColor: darkOnSurface,
+        displayColor: darkOnSurface,
+      ),
+      snackBarTheme: base.snackBarTheme.copyWith(
+        backgroundColor: darkSurface,
+        contentTextStyle: base.textTheme.labelSmall?.copyWith(
+          color: darkOnSurface,
+        ),
+      ),
+      dividerTheme: base.dividerTheme.copyWith(
+        color: colorScheme.neutral.shade30,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: darkSurface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        indicatorColor: colorScheme.primary.shade40,
+        iconTheme: WidgetStatePropertyAll(
+          base.iconTheme.copyWith(color: darkOnSurface),
+        ),
+        labelTextStyle: WidgetStatePropertyAll(
+          base.textTheme.labelMedium?.copyWith(
+            color: darkOnSurface,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
     );
   }
 

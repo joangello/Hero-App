@@ -1,0 +1,7 @@
+arb-dir: lib/l10n/arb
+template-arb-file: messages_es.arb
+output-localization-file: settings_experience_localizations.dart
+output-class: SettingsExperienceLocalizations
+output-dir: lib/l10n
+synthetic-package: false
+nullable-getter: false

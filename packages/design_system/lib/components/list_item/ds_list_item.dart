@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/material.dart';
 
 import '../../extensions/extensions.dart';
@@ -67,10 +64,8 @@ class DSListItem extends StatelessWidget {
         child: InkWell(
           onTap: () => onTap?.call(),
           child: Padding(
-            padding: contentPadding ??
-                EdgeInsets.all(
-                  context.theme.spacingTheme.lg,
-                ),
+            padding:
+                contentPadding ?? EdgeInsets.all(context.theme.spacingTheme.lg),
             child: Row(
               spacing: horizontalTitleGap ?? context.theme.spacingTheme.sm,
               children: [

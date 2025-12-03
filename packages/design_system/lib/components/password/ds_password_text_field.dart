@@ -1,12 +1,9 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/material.dart';
 
 import '../../icons/ds_icons.dart';
 import '../../l10n/l10n.dart';
-import '../text_field/ds_text_field.dart';
 import '../svg_icon/ds_svg_icon.dart';
+import '../text_field/ds_text_field.dart';
 
 /// {@template ds_password_text_field}
 /// A customizable [DSPasswordTextField] widget for securely entering

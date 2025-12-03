@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/material.dart';
 
 import '../../colors/ds_colors.dart';
@@ -115,15 +112,15 @@ class DSColorScheme extends ThemeExtension<DSColorScheme> {
       primary: other.primary,
       primaryTextColor:
           Color.lerp(primaryTextColor, other.primaryTextColor, t) ??
-              primaryTextColor,
+          primaryTextColor,
       secondary: other.secondary,
       secondaryTextColor:
           Color.lerp(secondaryTextColor, other.secondaryTextColor, t) ??
-              secondaryTextColor,
+          secondaryTextColor,
       tertiary: other.tertiary,
       tertiaryTextColor:
           Color.lerp(tertiaryTextColor, other.tertiaryTextColor, t) ??
-              tertiaryTextColor,
+          tertiaryTextColor,
     );
   }
 

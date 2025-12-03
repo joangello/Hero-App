@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'dart:developer';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';

@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 // ignore_for_file: void_checks
 
 import 'dart:convert';

@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 // ignore_for_file: void_checks
 
 import 'dart:async';
@@ -10,8 +7,8 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:network/network.dart';
 import 'package:test/test.dart';
-import '../mocks/mocks.dart';
 
+import '../mocks/mocks.dart';
 import 'request_test.mocks.dart';
 
 extension _StringX on String {

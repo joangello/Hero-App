@@ -1,0 +1,99 @@
+{
+  "@@locale": "es",
+
+  "birthdate": "Fecha de nacimiento",
+  "@birthdate": {
+    "type": "text",
+    "description": "Label for birthdate input"
+  },
+
+  "documentType": "Tipo de documento",
+  "@documentType": {
+    "type": "text",
+    "description": "Label for document type selection"
+  },
+
+  "gender": "Género",
+  "@gender": {
+    "type": "text",
+    "description": "Label for gender selection"
+  },
+
+  "identificationNumber": "Número de documento",
+  "@identificationNumber": {
+    "type": "text",
+    "description": "Label for identification number input"
+  },
+
+  "invalidBirthdate": "Selecciona una fecha de nacimiento valida.",
+  "@invalidBirthdate": {
+    "type": "text",
+    "description": "Error message for invalid birthdate"
+  },
+
+  "invalidFirstName": "Escribe un nombre válido.",
+  "@invalidFirstName": {
+    "type": "text",
+    "description": "Error message for invalid first name"
+  },
+
+  "invalidIdentification": "Escribe un numero de documento válido.",
+  "@invalidIdentification": {
+    "type": "text",
+    "description": "Error message for invalid identification"
+  },
+
+  "invalidLastName": "Escribe un apellido válido.",
+  "@invalidLastName": {
+    "type": "text",
+    "description": "Error message for invalid last name"
+  },
+
+  "invalidPhoneNumber": "Debes ingresar un número de teléfono válido.",
+  "@invalidPhoneNumber": {
+    "type": "text",
+    "description": "Error message for invalid phone number"
+  },
+
+  "lastName": "Apellido",
+  "@lastName": {
+    "type": "text",
+    "description": "Label for last name input"
+  },
+
+  "name": "Nombre",
+  "@name": {
+    "type": "text",
+    "description": "Label for first name input"
+  },
+
+  "phoneNumber": "Número de teléfono",
+  "@phoneNumber": {
+    "type": "text",
+    "description": "Label for phone number input"
+  },
+
+  "save": "Guardar",
+  "@save": {
+    "type": "text",
+    "description": "Label for saving an action"
+  },
+
+  "selectAGender": "Debes seleccionar un genero",
+  "@selectAGender": {
+    "type": "text",
+    "description": "Error message for invalid gender"
+  },
+
+  "selectAnIdentificationType": "Debes seleccionar un tipo de documento",
+  "@selectAnIdentificationType": {
+    "type": "text",
+    "description": "Error message for invalid identification type"
+  },
+  
+  "type": "Tipo",
+  "@type": {
+    "type": "text",
+    "description": "Label for document type selection"
+  }
+}

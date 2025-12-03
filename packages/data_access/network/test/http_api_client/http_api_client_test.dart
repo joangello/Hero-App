@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -9,8 +6,8 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:network/network.dart';
 import 'package:test/test.dart';
-import '../mocks/mocks.dart';
 
+import '../mocks/mocks.dart';
 import 'http_api_client_test.mocks.dart';
 
 class _RequestRetrier extends RequestRetrier {

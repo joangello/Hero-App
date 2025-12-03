@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 /// {@template di_exception}
 /// An abstract base class representing exceptions that occur during
 /// dependency injection failures.

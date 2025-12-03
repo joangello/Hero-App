@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/widgets.dart';
 
 import '../generated/fonts.gen.dart';

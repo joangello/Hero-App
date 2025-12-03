@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 part of 'request.dart';
 
 extension _RequestValidations on Request {

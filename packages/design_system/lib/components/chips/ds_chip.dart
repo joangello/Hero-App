@@ -1,6 +1,3 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -73,9 +70,9 @@ extension DSChipSizeX on DSChipSize {
     return switch (this) {
       DSChipSize.large => EdgeInsets.all(context.theme.spacingTheme.sm),
       DSChipSize.medium || DSChipSize.small => EdgeInsets.symmetric(
-          horizontal: context.theme.spacingTheme.sm,
-          vertical: context.theme.spacingTheme.xs,
-        ),
+        horizontal: context.theme.spacingTheme.sm,
+        vertical: context.theme.spacingTheme.xs,
+      ),
     };
   }
 
