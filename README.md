@@ -231,3 +231,7 @@ The app uses `go_router` with a **StatefulShellRoute + bottom navigation**:
   - `characterDetailScreen` – character detail view (`/characters/:id`).
 
 ---
+
+## 🎥 Demo
+
+[Download / watch demo](demo/Hero-App-Demo.mp4)
