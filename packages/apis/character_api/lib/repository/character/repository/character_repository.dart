@@ -160,12 +160,11 @@ class CharacterRepository {
   ///
   /// Throws a [ShowCharacterException] if the request fails or if the
   /// character data cannot be parsed properly.
-  Future<Character> show(String id) async {
+  Future<Character> show(int id) async {
     try {
       final character = await characterResource.show(id);
+
       return Character.fromEntry(character);
-    } on ShowCharacterException catch (_) {
-      rethrow;
     } catch (error) {
       throw ShowCharacterException(error, StackTrace.current);
     }

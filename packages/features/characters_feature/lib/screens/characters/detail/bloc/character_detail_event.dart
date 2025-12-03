@@ -48,7 +48,7 @@ class CharacterDetailRetrieveRequestedEvent extends CharacterDetailEvent {
   //#region Properties
 
   /// The unique identifier of the pet whose details should be fetched.
-  final String id;
+  final int id;
 
   //#endregion
 
@@ -58,6 +58,42 @@ class CharacterDetailRetrieveRequestedEvent extends CharacterDetailEvent {
   /// two instances are equal.
   @override
   List<Object> get props => [id];
+
+  //#endregion
+}
+
+/// {@template character_detail_favorite_toggled_event}
+/// Fired when the user toggles the favorite status of a character.
+///
+/// The [characterId] identifies which character should be added or removed
+/// from the favorites set.
+/// {@endtemplate}
+class CharacterDetailFavoriteToggledEvent extends CharacterDetailEvent {
+  //#region Initializer
+
+  /// {@macro character_detail_favorite_toggled_event}
+  const CharacterDetailFavoriteToggledEvent(this.characterId);
+
+  //#endregion
+
+  /// The ID of the character whose favorite state should be toggled.
+  final String characterId;
+
+  /// The list of properties that will be used to determine whether
+  /// two instances are equal.
+  @override
+  List<Object> get props => [characterId];
+}
+
+/// {@template character_detail_subscribe_to_favorite_updates_event}
+/// Event triggered to subscribe to favorite updates.
+/// {@endtemplate}
+class CharacterDetailSubscribeToFavoriteUpdatesEvent
+    extends CharacterDetailEvent {
+  //#region Initializer
+
+  /// {@macro character_detail_subscribe_to_favorite_updates_event}
+  const CharacterDetailSubscribeToFavoriteUpdatesEvent();
 
   //#endregion
 }

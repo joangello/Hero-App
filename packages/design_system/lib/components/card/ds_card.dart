@@ -42,7 +42,7 @@ class DSCard extends StatelessWidget {
 
   //#endregion
 
-  //#region Overriden methods
+  //#region Overridden methods
 
   @override
   Widget build(BuildContext context) {

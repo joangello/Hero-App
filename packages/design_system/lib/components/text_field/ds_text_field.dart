@@ -242,7 +242,7 @@ class _DSTextFieldState extends State<DSTextField>
 
   //#endregion
 
-  //#region Overriden methods
+  //#region Overridden methods
 
   @override
   void initState() {
@@ -500,7 +500,7 @@ class _Prefix extends StatelessWidget {
 
   final InputDecoration? inputDecoration;
 
-  //#region Overriden methods
+  //#region Overridden methods
 
   @override
   Widget build(BuildContext context) {

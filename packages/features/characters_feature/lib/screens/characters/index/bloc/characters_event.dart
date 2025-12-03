@@ -30,6 +30,29 @@ sealed class CharactersEvent extends Equatable {
   //#endregion
 }
 
+/// {@template characters_favorite_toggled_event}
+/// Fired when the user toggles the favorite status of a character.
+///
+/// The [characterId] identifies which character should be added or removed
+/// from the favorites set.
+/// {@endtemplate}
+class CharactersFavoriteToggledEvent extends CharactersEvent {
+  //#region Initializer
+
+  /// {@macro characters_favorite_toggled_event}
+  const CharactersFavoriteToggledEvent(this.characterId);
+
+  //#endregion
+
+  /// The ID of the character whose favorite state should be toggled.
+  final String characterId;
+
+  /// The list of properties that will be used to determine whether
+  /// two instances are equal.
+  @override
+  List<Object> get props => [characterId];
+}
+
 /// {@template characters_retrieve_requested_event}
 /// An event that triggers the retrieval of the pet list.
 ///
@@ -41,6 +64,18 @@ class CharactersRetrieveRequestedEvent extends CharactersEvent {
 
   /// {@macro characters_retrieve_requested_event}
   const CharactersRetrieveRequestedEvent();
+
+  //#endregion
+}
+
+/// {@template characters_subscribe_to_favorite_updates_event}
+/// Event triggered to subscribe to favorite updates.
+/// {@endtemplate}
+class CharactersSubscribeToFavoriteUpdatesEvent extends CharactersEvent {
+  //#region Initializer
+
+  /// {@macro characters_subscribe_to_favorite_updates_event}
+  const CharactersSubscribeToFavoriteUpdatesEvent();
 
   //#endregion
 }

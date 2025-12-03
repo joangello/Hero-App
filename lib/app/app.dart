@@ -1,12 +1,18 @@
 import 'package:character_api/repository/character/repository/character_repository.dart';
+import 'package:characters_feature/domain/repository/favorites_repository.dart';
 import 'package:characters_feature/routes/routes.dart';
+import 'package:characters_feature/screens/characters/favorites/favorite_characters_screen.dart';
+import 'package:characters_feature/screens/characters/index/characters_screen.dart';
+import 'package:characters_feature/screens/characters/search/search_characters_screen.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:navigator/navigator.dart';
+import 'package:settings_feature/domain/repository/theme_repository/theme_repository.dart';
 import 'package:settings_feature/routes/routes.dart';
+import 'package:settings_feature/screens/settings/bloc/settings_bloc.dart';
 
 import 'main/main_screen.dart';
 
@@ -22,7 +28,12 @@ class App extends StatefulWidget {
   //#region Initializer
 
   /// {@macro app}
-  const App({required this.characterRepository, super.key});
+  const App({
+    required this.characterRepository,
+    required this.favoritesRepository,
+    required this.themeRepository,
+    super.key,
+  });
 
   //#endregion
 
@@ -31,6 +42,14 @@ class App extends StatefulWidget {
   /// A repository responsible for handling user-profile-related data
   /// operations.
   final CharacterRepository characterRepository;
+
+  /// A repository responsible for handling favorites-related data
+  /// operations.
+  final FavoritesRepository favoritesRepository;
+
+  /// Repository responsible for reading and persisting the current
+  /// application [ThemeMode].
+  final ThemeRepository themeRepository;
 
   //#endregion
 
@@ -62,24 +81,54 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) {
     return InheritedIntentLauncher(
       intentLauncher: _intentLauncher,
-      child: RepositoryProvider.value(
-        value: widget.characterRepository,
-        child: MaterialApp.router(
-          title: 'Hero App',
-          theme: DSTheme().themeData,
-          routerConfig: _router,
-          locale: const Locale('es', ''),
-          supportedLocales: const [Locale('es', '')],
-          localizationsDelegates: const [
-            DefaultMaterialLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            DesignSystemLocalizations.delegate,
+      child: MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider.value(
+            value: widget.characterRepository,
+          ),
+          RepositoryProvider.value(
+            value: widget.favoritesRepository,
+          ),
+          RepositoryProvider.value(
+            value: widget.themeRepository,
+          ),
+        ],
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (context) {
+                return SettingsBloc(themeRepository: context.read())
+                  ..add(const SettingsSubscribeToThemeModeUpdatesEvent());
+              },
+            ),
           ],
-          builder: (context, child) {
-            return child ?? const SizedBox.shrink();
-          },
+          child: Builder(
+            builder: (context) {
+              final themeMode = context.select(
+                (SettingsBloc bloc) => bloc.state.themeMode,
+              );
+
+              return MaterialApp.router(
+                title: 'Hero App',
+                theme: DSTheme().themeData,
+                darkTheme: DSTheme().darkThemeData,
+                themeMode: themeMode,
+                routerConfig: _router,
+                locale: const Locale('es', ''),
+                supportedLocales: const [Locale('es', '')],
+                localizationsDelegates: const [
+                  DefaultMaterialLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                  DesignSystemLocalizations.delegate,
+                ],
+                builder: (context, child) {
+                  return child ?? const SizedBox.shrink();
+                },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -98,31 +147,34 @@ class _AppState extends State<App> {
         ...SettingsExperience.routes,
         StatefulShellRoute.indexedStack(
           branches: [
-            CharactersExperience.statefulShellBranch,
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: '/b',
-                  builder: (context, state) {
-                    return const Scaffold(
-                      body: Center(child: Text('data')),
-                    );
-                  },
+                  name: charactersScreen,
+                  path: '/characters-index',
+                  builder: (_, _) => const CharactersScreen(),
                 ),
               ],
             ),
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: '/c',
-                  builder: (context, state) {
-                    return const Scaffold(
-                      body: Center(child: Text('data')),
-                    );
-                  },
+                  name: searchCharactersScreen,
+                  path: '/characters-search',
+                  builder: (_, _) => const SearchCharactersScreen(),
                 ),
               ],
             ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  name: favoriteCharactersScreen,
+                  path: '/favorite-characters-index',
+                  builder: (_, _) => const FavoriteCharactersScreen(),
+                ),
+              ],
+            ),
+            SettingsExperience.statefulShellBranch,
           ],
           builder: (context, state, navigationShell) {
             return MainScreen(navigationShell: navigationShell);

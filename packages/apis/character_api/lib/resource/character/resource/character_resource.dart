@@ -176,9 +176,9 @@ class CharacterResource {
   ///
   /// Throws a [ShowCharacterException] if the request fails or if the
   /// character data cannot be parsed properly.
-  Future<CharacterEntry> show(String id) async {
+  Future<CharacterEntry> show(int id) async {
     try {
-      final request = await heroesClient.get('$id)');
+      final request = await heroesClient.get('$id');
 
       return request.responseOf((json) {
         return CharacterEntry.fromJson(json as Map<String, dynamic>);
@@ -194,7 +194,7 @@ class CharacterResource {
 
   Future<CollectionEntry<CharacterEntry>> _retrieve({
     int page = 1,
-    int pageSize = 20,
+    int pageSize = 10,
   }) async {
     final size = min(pageSize, _kPageSize);
 
@@ -203,6 +203,7 @@ class CharacterResource {
     }
 
     const totalItems = (_kLastId - _kFirstId) + 1;
+    print('totalItems: $totalItems');
     final totalPages = (totalItems / size).ceil();
 
     if (page > totalPages) {
@@ -224,7 +225,6 @@ class CharacterResource {
 
     for (var id = startIndex; id <= endIndex; id++) {
       final request = await heroesClient.get('$id');
-
       final entry = await request.responseOf((json) {
         return CharacterEntry.fromJson(json as Map<String, dynamic>);
       });

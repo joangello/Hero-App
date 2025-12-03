@@ -1,16 +1,13 @@
-// Copyright (c) 2025, PinkTech
-// https://pink-tech.io/
-
 import 'package:flutter/material.dart';
 
-import 'pets_experience_localizations.dart';
+import 'characters_feature_localizations.dart';
 
 /// An extension on [BuildContext] to provide simplified access to
 /// authentication component localizations.
 ///
 /// This extension adds a convenient [l10n] getter to [BuildContext], allowing
 /// widgets to easily access the localized strings and resources defined in
-/// [PetsExperienceLocalizations]. By using this extension,
+/// [CharactersFeatureLocalizations]. By using this extension,
 /// developers can access localization resources for authentication components
 /// without needing to manually retrieve the localization instance.
 ///
@@ -18,13 +15,13 @@ import 'pets_experience_localizations.dart';
 /// ```dart
 /// Text(context.l10n.pets);
 /// ```
-extension PetsExperienceLocalizationsX on BuildContext {
+extension CharactersFeatureLocalizationsX on BuildContext {
   /// Returns the current localization for the `BuildContext`.
   ///
-  /// This getter provides access to the [PetsExperienceLocalizations]
+  /// This getter provides access to the [CharactersFeatureLocalizations]
   /// instance associated with the current context, enabling access to
   /// localized strings for pets-related UI components.
-  PetsExperienceLocalizations get l10n {
-    return PetsExperienceLocalizations.of(this);
+  CharactersFeatureLocalizations get l10n {
+    return CharactersFeatureLocalizations.of(this);
   }
 }

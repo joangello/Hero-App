@@ -16,6 +16,9 @@ enum AppNavigationDestination {
   /// pets.
   search,
 
+  ///.
+  favorite,
+
   /// Represents the settings or configuration section of the application,
   /// typically containing user preferences or global controls.
   settings;
@@ -31,6 +34,7 @@ enum AppNavigationDestination {
     final icon = switch (this) {
       AppNavigationDestination.home => DSIcons.home,
       AppNavigationDestination.search => DSIcons.search,
+      AppNavigationDestination.favorite => DSIcons.check,
       AppNavigationDestination.settings => DSIcons.gear,
     };
 
@@ -42,6 +46,7 @@ enum AppNavigationDestination {
     return switch (this) {
       AppNavigationDestination.home => 'Inicio',
       AppNavigationDestination.search => 'Busqueda',
+      AppNavigationDestination.favorite => 'Favoritos',
       AppNavigationDestination.settings => 'Ajustes',
     };
   }

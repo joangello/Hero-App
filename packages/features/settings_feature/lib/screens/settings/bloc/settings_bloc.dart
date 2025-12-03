@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:utility/utility.dart';
 
+import '../../../domain/repository/theme_repository/theme_repository.dart';
+
 part 'settings_event.dart';
 part 'settings_state.dart';
 
@@ -11,22 +13,22 @@ part 'settings_state.dart';
 
 /// {@endtemplate}
 enum SettingOption {
-  addresses,
-  paymentMethods;
+  themeMode,
+  addresses;
 
   ///#region Computed Properties
 
   DSSvgIconData get icon {
     return switch (this) {
       SettingOption.addresses => DSIcons.back,
-      SettingOption.paymentMethods => DSIcons.back,
+      SettingOption.themeMode => DSIcons.back,
     };
   }
 
   String get screenName {
     return switch (this) {
       SettingOption.addresses => '',
-      SettingOption.paymentMethods => '',
+      SettingOption.themeMode => '',
     };
   }
 
@@ -38,7 +40,7 @@ enum SettingOption {
   String localized(BuildContext context) {
     return switch (this) {
       SettingOption.addresses => 'Direcciones',
-      SettingOption.paymentMethods => 'Metodos de pago',
+      SettingOption.themeMode => 'Light/Dark mode',
     };
   }
 
@@ -52,15 +54,45 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
   //#region Initializer
 
   /// {@macro settings_bloc}
-  SettingsBloc() : super(SettingsState.initial());
+  SettingsBloc({required ThemeRepository themeRepository})
+    : _themeRepository = themeRepository,
+      super(SettingsState.initial()) {
+    on<SettingsSubscribeToThemeModeUpdatesEvent>(
+      _handleSettingsSubscribeToThemeModeUpdatesEvent,
+    );
+    on<SettingsThemeModeChangedEvent>(_handleSettingsThemeModeChangedEvent);
+  }
 
   //#endregion
+
+  /// Repository responsible for reading and persisting the current
+  /// application [ThemeMode].
+  final ThemeRepository _themeRepository;
 
   //#region Properties
 
   //#endregion
 
   //#region Private methods
+
+  Future<void> _handleSettingsSubscribeToThemeModeUpdatesEvent(
+    SettingsSubscribeToThemeModeUpdatesEvent event,
+    Emitter<SettingsState> emit,
+  ) async {
+    await emit.forEach(
+      _themeRepository.stream,
+      onData: (themeMode) {
+        return state.copyWith(themeMode: themeMode);
+      },
+    );
+  }
+
+  Future<void> _handleSettingsThemeModeChangedEvent(
+    SettingsThemeModeChangedEvent event,
+    Emitter<SettingsState> emit,
+  ) async {
+    await _themeRepository.update(event.theme);
+  }
 
   //#endregion
 }

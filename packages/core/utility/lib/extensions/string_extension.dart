@@ -24,4 +24,12 @@ extension StringX on String {
   DateTime toISO806() {
     return DateTime.parse(this).toLocal();
   }
+
+  /// Returns a version of the string where the first character is uppercase
+  /// and the remaining characters are lowercase.
+  String toCapitalized() {
+    return length > 0
+        ? '${this[0].toUpperCase()}${substring(1).toLowerCase()}'
+        : '';
+  }
 }

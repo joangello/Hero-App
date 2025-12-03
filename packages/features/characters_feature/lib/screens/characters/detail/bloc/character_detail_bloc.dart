@@ -4,6 +4,8 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:utility/utility.dart';
 
+import '../../../../domain/repository/favorites_repository.dart';
+
 part 'character_detail_event.dart';
 part 'character_detail_state.dart';
 
@@ -24,10 +26,18 @@ class CharacterDetailBloc
   //#region Initializer
 
   /// {@macro character_detail_bloc}
-  CharacterDetailBloc({required this.characterRepository})
-    : super(CharacterDetailState.initial()) {
+  CharacterDetailBloc({
+    required this.characterRepository,
+    required this.favoritesRepository,
+  }) : super(CharacterDetailState.initial()) {
+    on<CharacterDetailFavoriteToggledEvent>(
+      _handleCharacterDetailFavoriteToggledEvent,
+    );
     on<CharacterDetailRetrieveRequestedEvent>(
       _handleCharacterDetailRetrieveRequestedEvent,
+    );
+    on<CharacterDetailSubscribeToFavoriteUpdatesEvent>(
+      _handleCharacterDetailSubscribeToFavoriteUpdatesEvent,
     );
   }
 
@@ -38,9 +48,20 @@ class CharacterDetailBloc
   /// A repository responsible for handling pet-related data operations.
   final CharacterRepository characterRepository;
 
+  /// A repository responsible for handling favorites-related data
+  /// operations.
+  final FavoritesRepository favoritesRepository;
+
   //#endregion
 
   //#region Private methods
+
+  Future<void> _handleCharacterDetailFavoriteToggledEvent(
+    CharacterDetailFavoriteToggledEvent event,
+    Emitter<CharacterDetailState> emit,
+  ) async {
+    await favoritesRepository.toggleFavorite(event.characterId);
+  }
 
   Future<void> _handleCharacterDetailRetrieveRequestedEvent(
     CharacterDetailRetrieveRequestedEvent event,
@@ -49,7 +70,13 @@ class CharacterDetailBloc
     emit(state.copyWith(status: DataLoadStatus.loading));
 
     try {
-      final character = await characterRepository.show(event.id);
+      var character = await characterRepository.show(event.id);
+
+      character = character.copyWith(
+        isFavorite: favoritesRepository.getFavoriteIds().contains(
+          character.id,
+        ),
+      );
 
       emit(
         state.copyWith(character: character, status: DataLoadStatus.success),
@@ -58,6 +85,26 @@ class CharacterDetailBloc
       addError(e);
       emit(state.copyWith(status: DataLoadStatus.failure));
     }
+  }
+
+  Future<void> _handleCharacterDetailSubscribeToFavoriteUpdatesEvent(
+    CharacterDetailSubscribeToFavoriteUpdatesEvent event,
+    Emitter<CharacterDetailState> emit,
+  ) async {
+    await emit.forEach(
+      favoritesRepository.favoriteIdsStream,
+      onData: (favoriteIds) {
+        var character = state.character;
+
+        character = character.copyWith(
+          isFavorite: favoriteIds.contains(
+            state.character.id,
+          ),
+        );
+
+        return state.copyWith(character: character);
+      },
+    );
   }
 
   //#endregion

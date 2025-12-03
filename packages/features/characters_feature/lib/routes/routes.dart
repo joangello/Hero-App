@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../screens/characters/detail/character_detail_screen.dart';
-import '../screens/screens.dart';
 
 /// The character detail screen name.
 const String characterDetailScreen = '/character-detail';
 
 /// The characters screen path and name.
 const String charactersScreen = '/characters';
+
+/// The favorite characters screen path and name.
+const String favoriteCharactersScreen = '/favorite-characters';
+
+/// The search characters screen path and name.
+const String searchCharactersScreen = '/characters-search';
 
 /// {@template pets_experience}
 /// A centralized route registry for all screens related to the characters
@@ -38,9 +43,12 @@ class CharactersExperience {
       routes: [
         GoRoute(
           name: characterDetailScreen,
-          path: ':id',
+          path: ':id/:name',
           builder: (_, state) {
-            return CharacterDetailScreen(id: state.pathParameters['id']!);
+            return CharacterDetailScreen(
+              id: int.parse(state.pathParameters['id']!),
+              name: state.pathParameters['name']!,
+            );
           },
         ),
       ],
@@ -49,21 +57,4 @@ class CharactersExperience {
       },
     ),
   ];
-
-  /// A [StatefulShellBranch] representing a distinct navigation stack within
-  /// a [StatefulShellRoute].
-  ///
-  /// This branch includes the routes associated with the "Pets" section
-  /// of the application. It allows the user to navigate through nested
-  /// routes under this branch while preserving its state independently
-  /// from other branches (e.g., Settings, Home).
-  static StatefulShellBranch statefulShellBranch = StatefulShellBranch(
-    routes: [
-      GoRoute(
-        name: charactersScreen,
-        path: '/characters-index',
-        builder: (_, _) => const CharactersScreen(),
-      ),
-    ],
-  );
 }

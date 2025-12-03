@@ -22,20 +22,17 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
-      body: BlocProvider(
-        create: (context) {
-          return SettingsBloc();
+      appBar: AppBar(
+        title: Text('Settings', style: context.theme.textTheme.headlineMedium),
+      ),
+      body: BlocListener<SettingsBloc, SettingsState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          if (state.status == DataLoadStatus.failure) {
+            DSSnackBar(message: state.errorReason).show(context);
+          }
         },
-        child: BlocListener<SettingsBloc, SettingsState>(
-          listenWhen: (previous, current) => previous.status != current.status,
-          listener: (context, state) {
-            if (state.status == DataLoadStatus.failure) {
-              DSSnackBar(message: state.errorReason).show(context);
-            }
-          },
-          child: const _Body(),
-        ),
+        child: const _Body(),
       ),
     );
   }
@@ -61,10 +58,14 @@ class _Body extends StatelessWidget {
       itemCount: SettingOption.values.length + 1,
       itemBuilder: (context, index) {
         if (index == 0) {
-          return const _ProfileView();
+          return const SizedBox.shrink();
         }
 
-        return _ListTile(settingOption: SettingOption.values[index - 1]);
+        if (index == 1) {
+          return const _ThemeModeSelector();
+        }
+
+        return const SizedBox.shrink();
       },
       separatorBuilder: (context, index) {
         if (index == 0) {
@@ -98,16 +99,18 @@ class _ListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.theme;
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: theme.sizeTheme.x12),
-      child: InkWell(
-        onTap: () => context.pushNamed(settingOption.screenName),
-        child: Row(
-          spacing: theme.spacingTheme.sm,
-          children: [
-            DSSvgIcon(settingOption.icon),
-            Text(settingOption.localized(context)),
-          ],
+    return DSCard(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: theme.sizeTheme.x12),
+        child: InkWell(
+          onTap: () => context.pushNamed(settingOption.screenName),
+          child: Row(
+            spacing: theme.spacingTheme.sm,
+            children: [
+              DSSvgIcon(settingOption.icon),
+              Text(settingOption.localized(context)),
+            ],
+          ),
         ),
       ),
     );
@@ -139,6 +142,46 @@ class _ProfileView extends StatelessWidget {
         ),
         DSTextButton('Editar Perfil', onPressed: () {}),
       ],
+    );
+  }
+
+  //#endregion
+}
+
+class _ThemeModeSelector extends StatelessWidget {
+  //#region Initializer
+
+  const _ThemeModeSelector();
+
+  //#endregion
+
+  //#region Overridden methods
+
+  @override
+  Widget build(BuildContext context) {
+    final themeMode = context.select(
+      (SettingsBloc bloc) => bloc.state.themeMode,
+    );
+    final isLight = themeMode == ThemeMode.light;
+
+    return DSCard(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            SettingOption.themeMode.localized(context),
+            style: context.theme.textTheme.labelLarge,
+          ),
+          Switch(
+            value: isLight,
+            onChanged: (value) => context.read<SettingsBloc>().add(
+              SettingsThemeModeChangedEvent(
+                value ? ThemeMode.light : ThemeMode.dark,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
